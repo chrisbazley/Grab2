@@ -19,9 +19,11 @@
 
 /* History:
   CJB: 29-Oct-26: Make unused null event-handler contexts explicit with casts.
+  CJB: 31-Dec-26: Use full-width Toolbox event codes and Wimp message numbers.
 */
 
 /* ANSI library files */
+#include <stdint.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
@@ -221,8 +223,8 @@ static void simple_exit(const _kernel_oserror *e)
 
 static void initialise(void)
 {
-  int    toolbox_events = 0,
-         wimp_messages = 0;
+  int32_t toolbox_events = 0,
+          wimp_messages = 0;
   static MessagesFD mfd;
   static IdBlock id_block;
   char taskname[MaxTaskNameLen];
@@ -290,7 +292,7 @@ static int wimp_quit_handler(WimpMessage *message,void *handle)
 
 /* ----------------------------------------------------------------------- */
 
-static int auto_create_handler(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int auto_create_handler(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   /* Catch auto-created objects and initialise handlers etc. */
   ToolboxObjectAutoCreatedEvent *toace = (ToolboxObjectAutoCreatedEvent *)event;
@@ -355,7 +357,7 @@ static int auto_create_handler(int event_code, ToolboxEvent *event, IdBlock *id_
 
 /* ----------------------------------------------------------------------- */
 
-static int error_handler(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int error_handler(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   ToolboxErrorEvent *totee = (ToolboxErrorEvent *)event;
 
@@ -370,7 +372,7 @@ static int error_handler(int event_code, ToolboxEvent *event, IdBlock *id_block,
 
 /* ----------------------------------------------------------------------- */
 
-static int menu_select_handler(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int menu_select_handler(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   /* Handle click on icon bar menu */
   switch (id_block->self_component)
@@ -391,7 +393,7 @@ static int menu_select_handler(int event_code, ToolboxEvent *event, IdBlock *id_
 
 /* ----------------------------------------------------------------------- */
 
-static int iconbar_handler(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int iconbar_handler(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   /* Handle click on icon bar */
   _Optional const _kernel_oserror *e = NULL;
@@ -420,7 +422,7 @@ static int iconbar_handler(int event_code, ToolboxEvent *event, IdBlock *id_bloc
 
 /* ----------------------------------------------------------------------- */
 
-int savebox_about_to_be_shown(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+int savebox_about_to_be_shown(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   /* Dialogue box opening - set the appropriate radio button */
   ON_ERR_RPT(radiobutton_set_state(0, underlying_win, radio_selected, 1));
@@ -429,7 +431,7 @@ int savebox_about_to_be_shown(int event_code, ToolboxEvent *event, IdBlock *id_b
 
 /* ----------------------------------------------------------------------- */
 
-int savebox_button_click(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+int savebox_button_click(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   /* When the Cancel button has been clicked with ADJUST we should reset
      the state of our extra radiobutton gadgets. Note that the SaveAs module
@@ -448,7 +450,7 @@ int savebox_button_click(int event_code, ToolboxEvent *event, IdBlock *id_block,
 
 /* ----------------------------------------------------------------------- */
 
-static int save_handler(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int save_handler(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   /* Save sprite pool to file, when SaveAs object tells us to */
   SaveAsSaveToFileEvent *save_to_file_block = (SaveAsSaveToFileEvent *)event;
@@ -513,7 +515,7 @@ static int save_handler(int event_code, ToolboxEvent *event, IdBlock *id_block, 
 
 /* ----------------------------------------------------------------------- */
 
-int savebox_save_complete(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+int savebox_save_complete(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   /* Whenever a save is successfully completed we record which of our
      extra radiobutton components is set */
