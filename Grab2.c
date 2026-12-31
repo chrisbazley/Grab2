@@ -20,6 +20,8 @@
 /* History:
   CJB: 29-Oct-26: Make unused null event-handler contexts explicit with casts.
   CJB: 31-Dec-26: Use full-width Toolbox event codes and Wimp message numbers.
+  CJB: 31-Dec-26: Define component and error numbers exceeding the range
+                  of a 16-bit int as macros.
 */
 
 /* ANSI library files */
@@ -75,12 +77,16 @@ enum
 {
   ComponentId_ROMSprites_Radio  = 0x00,
   ComponentId_RAMSprites_Radio  = 0x01,
-  ComponentId_ToolSprites_Radio = 0x02,
-  ComponentId_Cancel_ActButton  = 0x82bc02
+  ComponentId_ToolSprites_Radio = 0x02
 };
+
+#define ComponentId_Cancel_ActButton 0x82bc02
 
 #define APP_NAME "Grab2"
 #define SQUASH_SPRITE_AREA 1
+
+#define ErrNum_ToSaveDrag 0x80b633
+#define ErrNum_LockedFile 0x131c3
 
 enum
 {
@@ -88,8 +94,6 @@ enum
                                         support Wimp_ReadSysInfo 9. */
   MinExtErrorWimpVersion      = 321, /* Earliest version of window manager to
                                         support Wimp_ReportError extensions */
-  ErrNum_ToSaveDrag           = 0x80b633,
-  ErrNum_LockedFile           = 0x131c3,
   WimpReadSysInfo_ToolSprites = 9,
   IconbarGap                  = 96,
   MaxTaskNameLen              = 31,
